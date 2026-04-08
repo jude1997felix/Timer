@@ -1,0 +1,354 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Our Love Story</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;500;600&family=Playfair+Display:wght@400;500;600&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Cormorant Garamond', serif;
+            background: linear-gradient(135deg, #f5e6d3 0%, #e8d5c4 50%, #f5e6d3 100%);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            overflow-x: hidden;
+        }
+
+        .ornament {
+            position: absolute;
+            opacity: 0.15;
+            pointer-events: none;
+        }
+
+        .ornament-tl {
+            top: 20px;
+            left: 20px;
+            width: 150px;
+            height: 150px;
+        }
+
+        .ornament-tr {
+            top: 20px;
+            right: 20px;
+            width: 150px;
+            height: 150px;
+            transform: scaleX(-1);
+        }
+
+        .ornament-bl {
+            bottom: 20px;
+            left: 20px;
+            width: 150px;
+            height: 150px;
+            transform: scaleY(-1);
+        }
+
+        .ornament-br {
+            bottom: 20px;
+            right: 20px;
+            width: 150px;
+            height: 150px;
+            transform: scale(-1);
+        }
+
+        .container {
+            background: rgba(255, 255, 255, 0.95);
+            padding: 60px 50px;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.15);
+            text-align: center;
+            max-width: 700px;
+            width: 90%;
+            position: relative;
+            border: 3px double #c9a961;
+        }
+
+        .container::before,
+        .container::after {
+            content: '';
+            position: absolute;
+            width: 80px;
+            height: 80px;
+            border: 2px solid #c9a961;
+        }
+
+        .container::before {
+            top: -2px;
+            left: -2px;
+            border-right: none;
+            border-bottom: none;
+        }
+
+        .container::after {
+            bottom: -2px;
+            right: -2px;
+            border-left: none;
+            border-top: none;
+        }
+
+        .header {
+            margin-bottom: 40px;
+        }
+
+        h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: 3.5rem;
+            color: #5a3e2b;
+            margin-bottom: 10px;
+            font-weight: 600;
+            letter-spacing: 2px;
+        }
+
+        .subtitle {
+            font-size: 1.3rem;
+            color: #8b6f47;
+            font-style: italic;
+            margin-bottom: 15px;
+        }
+
+        .date {
+            font-size: 1.5rem;
+            color: #a0826d;
+            font-weight: 500;
+            margin-top: 10px;
+        }
+
+        .divider {
+            width: 200px;
+            height: 2px;
+            background: linear-gradient(to right, transparent, #c9a961, transparent);
+            margin: 30px auto;
+            position: relative;
+        }
+
+        .divider::before {
+            content: '❦';
+            position: absolute;
+            left: 50%;
+            top: 50%;
+            transform: translate(-50%, -50%);
+            background: rgba(255, 255, 255, 0.95);
+            padding: 0 15px;
+            color: #c9a961;
+            font-size: 1.5rem;
+        }
+
+        .timer-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+            gap: 25px;
+            margin: 40px 0;
+        }
+
+        .time-box {
+            background: linear-gradient(135deg, #fff9f0 0%, #fef5e9 100%);
+            padding: 25px 15px;
+            border-radius: 15px;
+            border: 2px solid #e8d5c4;
+            box-shadow: 0 4px 15px rgba(201, 169, 97, 0.1);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .time-box:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 25px rgba(201, 169, 97, 0.2);
+        }
+
+        .time-value {
+            font-family: 'Playfair Display', serif;
+            font-size: 3rem;
+            color: #5a3e2b;
+            font-weight: 600;
+            display: block;
+            line-height: 1;
+            margin-bottom: 10px;
+        }
+
+        .time-label {
+            font-size: 1.1rem;
+            color: #8b6f47;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            font-weight: 500;
+        }
+
+        .message {
+            font-size: 1.4rem;
+            color: #6b5344;
+            line-height: 1.8;
+            font-style: italic;
+            margin-top: 30px;
+            padding: 0 20px;
+        }
+
+        .hearts {
+            margin: 30px 0 20px;
+            font-size: 2rem;
+            color: #d4a574;
+            letter-spacing: 10px;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+
+        .hearts {
+            animation: float 3s ease-in-out infinite;
+        }
+
+        @media (max-width: 600px) {
+            h1 {
+                font-size: 2.5rem;
+            }
+            
+            .container {
+                padding: 40px 30px;
+            }
+            
+            .timer-grid {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 15px;
+            }
+            
+            .time-value {
+                font-size: 2.5rem;
+            }
+
+            .ornament {
+                display: none;
+            }
+        }
+    </style>
+</head>
+<body>
+    <svg class="ornament ornament-tl" viewBox="0 0 100 100">
+        <path d="M5,5 Q5,50 50,50 Q50,5 95,5" fill="none" stroke="#c9a961" stroke-width="1.5"/>
+        <path d="M5,5 Q50,5 50,50 Q5,50 5,95" fill="none" stroke="#c9a961" stroke-width="1.5"/>
+        <circle cx="50" cy="50" r="3" fill="#c9a961"/>
+    </svg>
+    <svg class="ornament ornament-tr" viewBox="0 0 100 100">
+        <path d="M5,5 Q5,50 50,50 Q50,5 95,5" fill="none" stroke="#c9a961" stroke-width="1.5"/>
+        <path d="M5,5 Q50,5 50,50 Q5,50 5,95" fill="none" stroke="#c9a961" stroke-width="1.5"/>
+        <circle cx="50" cy="50" r="3" fill="#c9a961"/>
+    </svg>
+    <svg class="ornament ornament-bl" viewBox="0 0 100 100">
+        <path d="M5,5 Q5,50 50,50 Q50,5 95,5" fill="none" stroke="#c9a961" stroke-width="1.5"/>
+        <path d="M5,5 Q50,5 50,50 Q5,50 5,95" fill="none" stroke="#c9a961" stroke-width="1.5"/>
+        <circle cx="50" cy="50" r="3" fill="#c9a961"/>
+    </svg>
+    <svg class="ornament ornament-br" viewBox="0 0 100 100">
+        <path d="M5,5 Q5,50 50,50 Q50,5 95,5" fill="none" stroke="#c9a961" stroke-width="1.5"/>
+        <path d="M5,5 Q50,5 50,50 Q5,50 5,95" fill="none" stroke="#c9a961" stroke-width="1.5"/>
+        <circle cx="50" cy="50" r="3" fill="#c9a961"/>
+    </svg>
+
+    <div class="container">
+        <div class="header">
+            <h1>Our Love Story</h1>
+            <p class="subtitle">A tale of hearts entwined</p>
+            <div class="divider"></div>
+            <p class="date">Since 24th of July, 2023</p>
+        </div>
+
+        <div class="hearts">♥ ♥ ♥</div>
+
+        <div class="timer-grid">
+            <div class="time-box">
+                <span class="time-value" id="years">0</span>
+                <span class="time-label">Years</span>
+            </div>
+            <div class="time-box">
+                <span class="time-value" id="months">0</span>
+                <span class="time-label">Months</span>
+            </div>
+            <div class="time-box">
+                <span class="time-value" id="days">0</span>
+                <span class="time-label">Days</span>
+            </div>
+            <div class="time-box">
+                <span class="time-value" id="hours">0</span>
+                <span class="time-label">Hours</span>
+            </div>
+            <div class="time-box">
+                <span class="time-value" id="minutes">0</span>
+                <span class="time-label">Minutes</span>
+            </div>
+            <div class="time-box">
+                <span class="time-value" id="seconds">0</span>
+                <span class="time-label">Seconds</span>
+            </div>
+        </div>
+
+        <div class="divider"></div>
+
+        <p class="message">
+            Every moment with you is a treasure,<br>
+            and every day adds to our infinite love.
+        </p>
+    </div>
+
+    <script>
+        const startDate = new Date('2023-07-24T00:00:00');
+
+        function updateTimer() {
+            const now = new Date();
+            const diff = now - startDate;
+
+            const seconds = Math.floor(diff / 1000);
+            const minutes = Math.floor(seconds / 60);
+            const hours = Math.floor(minutes / 60);
+            const days = Math.floor(hours / 24);
+
+            let years = 0;
+            let months = 0;
+            let remainingDays = days;
+
+            let tempDate = new Date(startDate);
+            while (tempDate < now) {
+                let nextYear = new Date(tempDate);
+                nextYear.setFullYear(nextYear.getFullYear() + 1);
+                if (nextYear <= now) {
+                    years++;
+                    tempDate = nextYear;
+                    remainingDays -= 365;
+                } else {
+                    break;
+                }
+            }
+
+            while (tempDate < now) {
+                let nextMonth = new Date(tempDate);
+                nextMonth.setMonth(nextMonth.getMonth() + 1);
+                if (nextMonth <= now) {
+                    months++;
+                    const daysInMonth = Math.floor((nextMonth - tempDate) / (1000 * 60 * 60 * 24));
+                    remainingDays -= daysInMonth;
+                    tempDate = nextMonth;
+                } else {
+                    break;
+                }
+            }
+
+            document.getElementById('years').textContent = years;
+            document.getElementById('months').textContent = months;
+            document.getElementById('days').textContent = remainingDays;
+            document.getElementById('hours').textContent = hours % 24;
+            document.getElementById('minutes').textContent = minutes % 60;
+            document.getElementById('seconds').textContent = seconds % 60;
+        }
+
+        updateTimer();
+        setInterval(updateTimer, 1000);
+    </script>
+</body>
+</html>
