@@ -143,11 +143,11 @@
         }
 
         .timer-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
-            gap: 25px;
-            margin: 40px 0;
-        }
+    display: grid;
+    grid-template-columns: repeat(3, 1fr); /* Always 3 columns */
+    gap: 25px;
+    margin: 40px 0;
+}
 
         .time-box {
             background: linear-gradient(135deg, #fff9f0 0%, #fef5e9 100%);
@@ -207,27 +207,27 @@
         }
 
         @media (max-width: 600px) {
-            h1 {
-                font-size: 2.5rem;
-            }
-            
-            .container {
-                padding: 40px 30px;
-            }
-            
-            .timer-grid {
-                grid-template-columns: repeat(2, 1fr);
-                gap: 15px;
-            }
-            
-            .time-value {
-                font-size: 2.5rem;
-            }
+    h1 {
+        font-size: 2.5rem;
+    }
+    
+    .container {
+        padding: 40px 20px;
+    }
+    
+    .timer-grid {
+        grid-template-columns: repeat(3, 1fr); /* KEEP 3 columns on mobile */
+        gap: 10px;
+    }
+    
+    .time-value {
+        font-size: 2rem;
+    }
 
-            .ornament {
-                display: none;
-            }
-        }
+    .ornament {
+        display: none;
+    }
+}
     </style>
 </head>
 <body>
